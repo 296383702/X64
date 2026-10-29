@@ -1,0 +1,25 @@
+# 编译产物
+x64/
+Debug/
+Release/
+*.obj
+*.sys
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.log
+*.etl
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# 驱动签名产物
+*.cer
+*.cat
+*.pfx
+
+# WPP 生成
+*.tmh
