@@ -7,6 +7,8 @@ Windows 驱动学习档案。每个案例一个目录：源码 + 踩坑 + 六问
 | 目录 | 内容 | 状态 |
 |---|---|---|
 | case-01-obj1-virtual-serial | 虚拟串口 KMDF：设备对象 + 符号链接 + 队列 + 读写回环 | 读写闭环已验；卸载重装待复测 |
+| case-02-ob-callback | 句柄保护：ObRegisterCallbacks 削 DesiredAccess | 进程/线程三环验收已过（11-06） |
+| case-k12-producer-consumer | 生产消费框架：定时器 DPC + 系统线程 + 自旋锁队列 | VM 两轮起停验收过；拷问账留档（11-22） |
 
 ## 案例一 · 验证记录
 
