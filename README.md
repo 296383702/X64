@@ -1,23 +1,27 @@
 # X64
 
-Windows 驱动学习档案。每个案例一个目录：源码 + 踩坑 + 六问。
+Windows 驱动开发学习档案。每块功能一个目录：可编译的工程 + 验收记录 + 分析笔记。
 
-## 案例
+环境：VS2019 + WDK 10.0.19041；Win10 x64 虚拟机双机调试；测试签名（testsigning）。
+
+## 功能目录
 
 | 目录 | 内容 | 状态 |
 |---|---|---|
-| case-01-obj1-virtual-serial | 虚拟串口 KMDF：设备对象 + 符号链接 + 队列 + 读写回环 | 读写闭环已验；卸载重装待复测 |
-| case-02-ob-callback | 句柄保护：ObRegisterCallbacks 削 DesiredAccess | 进程/线程三环验收已过（11-06） |
-| case-k12-producer-consumer | 生产消费框架：定时器 DPC + 系统线程 + 自旋锁队列 | VM 两轮起停验收过；拷问账留档（11-22） |
-| case-03-callback-monitor | 回调监控驱动：进程/线程/注册表回调（OB 复用），只记不拦 | AC1–AC6 全过（12-01） |
+| 01-虚拟串口KMDF | 虚拟串口 KMDF：设备对象 + 符号链接 + 队列 + 读写回环 | 装→开→通→卸→复装→复测，全链闭环（10-29） |
+| 02-ob回调_跨进程操作权限限制 | 句柄保护：ObRegisterCallbacks 削 DesiredAccess | 进程/线程三环验收闭环：句柄照发、权限清零（11-06） |
+| 03-回调监控_进程线程注册表 | 回调监控：进程/线程/注册表回调统一进 OB 工程，只记不拦 + 拦截实验 | AC1–AC6 全过（12-01） |
+| 04-事件_信号量_互斥体 | 生产消费框架：定时器 DPC + 系统线程 + 自旋锁队列 | VM 两轮起停验收过；拷问账留档（11-22） |
+| tools/driver-loader | 驱动加载与审计工具：SCM 正规路线（Load/Stop/Delete/Query/Enum/Verify + 错误码表） | 六接口全齐，VM AC1–AC8 过（11-24） |
 
-## 案例一 · 验证记录
+## 验收方式
 
-- 装：`devcon install obj1.inf "Root\obj1"` → `Driver is running.`
-- 跑：`Project1.exe` → `WriteFile 5 / ReadFile 5 / data=[hello]`
-- 环境：VS2019 + WDK 10.0.19041，测试签名（testsigning）
+- 每个功能都在 VM（Win10 x64，testsigning）里走完整链：装载 → 触发 → 观察（DbgPrint / DebugView）→ 卸载 → 复测
+- 驱动侧关键动作用三环测试程序（OpenProcess / OpenThread / RegSetValueEx…）做正反验证
+- 验收证据只贴实测输出，不写「应该能」
 
 ## 目录约定
 
-- `case-XX-*/`：一个案例一个目录，保持原始工程布局，可直接用 VS 打开
-- 每个案例里的 `notes.md`：六问 + 踩坑链（症状 → 根因 → 修法）
+- `编号-功能名/`、`tools/*`：一个功能一个目录，保持原始工程布局，可直接用 VS 打开
+- 每个功能里的 `notes.md`：六问（需求 / 数据来源 / 为什么必须在内核 / 误报怎么兜 / 代价 / 被绕过怎么再检测）+ 踩坑链（症状 → 根因 → 修法）
+- 二进制产物、签名证书按 `.gitignore` 排除，仓库里只有源码与记录
