@@ -1,0 +1,7 @@
+1.git -C "D:/5555/仓库/X64" commit -m "repo: 目录改名 01-虚拟串口KMDF"   提交
+2.git -C "D:/5555/仓库/X64" push 更新
+
+3.git -C "D:/5555/仓库/X64" commit --amend -m "KMDF用户内核通讯: 01-虚拟串口KMDF"
+  git -C "D:/5555/仓库/X64" push --force-with-lease                                     //二次修改
+  
+4.git -C "D:/5555/仓库/X64" mv case-02-ob-callback "02-ob回调_跨进程操作权限限制"        //首次修改
